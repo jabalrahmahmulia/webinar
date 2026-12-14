@@ -11,7 +11,7 @@ const WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/HfHCgk1GlMJATS12UwZ9Sz?s=c
 const DEFAULT_CONFIG = {
   eventName: 'Event SD Parenting — Jabal Rahmah Mulia',
   eventDate: 'Sabtu, 20 Desember 2026',
-  logoUrl: '',
+  logoUrl: 'https://i.ibb.co.com/b5s24dnG/logo-JRM-2.png',
   subtitle: 'Silakan lengkapi data diri Anda di bawah ini untuk mengikuti kegiatan Parenting SD Jabal Rahmah Mulia.'
 };
 
