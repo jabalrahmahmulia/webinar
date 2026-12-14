@@ -1,5 +1,5 @@
 const APPS_SCRIPT_URL =
-  'https://script.google.com/macros/s/AKfycbzP9zn1bpHWaoi9UEwXpmMF7X6vIcIMO87sjEJOrHDWpoDY23SrXQX2WaRBseXYAhn9/exec';
+  'https://script.google.com/macros/s/AKfycbwxhjrBCniIvNrroaucKZwWSfiY3gH3MOPh2dtQkC_DAFtivq3y1gY7A-VL8hIrqo6J/exec';
 const WHATSAPP_GROUP_URL =
   'https://chat.whatsapp.com/HfHCgk1GlMJATS12UwZ9Sz?s=cl&p=a&iam=2';
 const CONFIG_CACHE_KEY = 'event_sd_config_v1';

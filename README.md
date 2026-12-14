@@ -4,9 +4,9 @@ Form pendaftaran peserta Event SD Parenting yang terhubung langsung ke Google Sp
 
 ## Informasi Integrasi
 - **Spreadsheet ID**: `1tQqQUJy9ZOqBP0Es0Wtmn39F8ewFIk4EiZvISlzgmac`
-- **Apps Script ID**: `1SyGpgmpZRXIVE_MMrPiB2y7usT63Rasq-pnFrFtJjwNuprqt60l_5XvY`
-- **Deployment ID**: `AKfycbzP9zn1bpHWaoi9UEwXpmMF7X6vIcIMO87sjEJOrHDWpoDY23SrXQX2WaRBseXYAhn9`
-- **Web App URL**: `https://script.google.com/macros/s/AKfycbzP9zn1bpHWaoi9UEwXpmMF7X6vIcIMO87sjEJOrHDWpoDY23SrXQX2WaRBseXYAhn9/exec`
+- **Apps Script ID**: `1iieHPbxzeBQ46O5NvbbAcW3sW0dv_d8O-YA4VYDXhd33dqDYEveNf2k6`
+- **Deployment ID**: `AKfycbwxhjrBCniIvNrroaucKZwWSfiY3gH3MOPh2dtQkC_DAFtivq3y1gY7A-VL8hIrqo6J`
+- **Web App URL**: `https://script.google.com/macros/s/AKfycbwxhjrBCniIvNrroaucKZwWSfiY3gH3MOPh2dtQkC_DAFtivq3y1gY7A-VL8hIrqo6J/exec`
 - **Grup WhatsApp**: `https://chat.whatsapp.com/HfHCgk1GlMJATS12UwZ9Sz?s=cl&p=a&iam=2`
 
 ## Struktur Proyek

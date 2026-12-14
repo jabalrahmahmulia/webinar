@@ -41,4 +41,4 @@ jobs:
       - name: Push & Deploy Apps Script
         run: |
           clasp push --force
-          clasp deploy -i AKfycbzP9zn1bpHWaoi9UEwXpmMF7X6vIcIMO87sjEJOrHDWpoDY23SrXQX2WaRBseXYAhn9 --description "Auto-deploy from GitHub (${GITHUB_SHA::7})"
+          clasp deploy -i AKfycbwxhjrBCniIvNrroaucKZwWSfiY3gH3MOPh2dtQkC_DAFtivq3y1gY7A-VL8hIrqo6J --description "Auto-deploy from GitHub (${GITHUB_SHA::7})"
