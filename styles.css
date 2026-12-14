@@ -201,13 +201,6 @@ select.invalid {
   font-size: 0.76rem;
 }
 
-.wa-preview {
-  font-size: 0.82rem;
-  color: var(--primary-hover);
-  font-weight: 600;
-  margin-top: 4px;
-}
-
 .radio-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

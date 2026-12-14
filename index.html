@@ -1,38 +1,35 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pendaftaran Event SD Parenting — Jabal Rahmah Mulia</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
+
 <body>
   <main class="page-wrapper">
     <section class="card" aria-labelledby="event-name">
       <header class="card-header">
         <div class="event-logo-wrap" id="event-logo-wrap">
-          <img
-            id="event-logo"
-            src="https://i.ibb.co.com/b5s24dnG/logo-JRM-2.png"
-            alt="Logo Jabal Rahmah Mulia"
-          />
+          <img id="event-logo" src="https://i.ibb.co.com/b5s24dnG/logo-JRM-2.png" alt="Logo Jabal Rahmah Mulia" />
         </div>
         <span class="badge">Formulir Pendaftaran</span>
-        <h1 id="event-name">Event SD Parenting — Jabal Rahmah Mulia</h1>
+        <h1 id="event-name">WEBINAR - Memutus Rantai Luka Pengasuhan</h1>
         <div class="event-date-pill" id="event-date-wrap">
-          <svg class="icon-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg class="icon-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
             <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
             <line x1="16" y1="2" x2="16" y2="6"></line>
             <line x1="8" y1="2" x2="8" y2="6"></line>
             <line x1="3" y1="10" x2="21" y2="10"></line>
           </svg>
-          <span id="event-date">Sabtu, 20 Desember 2026</span>
+          <span id="event-date">Ahad, 20 Desember 2026</span>
         </div>
         <p class="subtitle" id="event-subtitle">
           Silakan lengkapi data diri Anda di bawah ini untuk mengikuti kegiatan Parenting SD Jabal Rahmah Mulia.
@@ -45,14 +42,8 @@
           <label for="namaLengkap">
             Nama Lengkap <span class="required">*</span>
           </label>
-          <input
-            type="text"
-            id="namaLengkap"
-            name="namaLengkap"
-            placeholder="Contoh: Siti Aminah"
-            autocomplete="name"
-            required
-          />
+          <input type="text" id="namaLengkap" name="namaLengkap" placeholder="Contoh: Siti Aminah" autocomplete="name"
+            required />
           <p class="error-msg" id="error-namaLengkap"></p>
         </div>
 
@@ -61,14 +52,7 @@
           <label for="email">
             Email <span class="required">*</span>
           </label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            placeholder="contoh@email.com"
-            autocomplete="email"
-            required
-          />
+          <input type="email" id="email" name="email" placeholder="contoh@email.com" autocomplete="email" required />
           <p class="error-msg" id="error-email"></p>
         </div>
 
@@ -88,20 +72,13 @@
               <option value="1">+1 (US)</option>
               <option value="44">+44 (UK)</option>
             </select>
-            <input
-              type="tel"
-              id="whatsapp"
-              name="whatsapp"
-              inputmode="numeric"
-              placeholder="81234567890"
-              autocomplete="tel-national"
-              required
-            />
+            <input type="tel" id="whatsapp" name="whatsapp" inputmode="numeric" placeholder="81234567890"
+              autocomplete="tel-national" required />
           </div>
           <p class="hint" id="wa-hint">
-            Isi mulai dari angka <strong>8xxx</strong> (jika mengetik <code>0</code> di awal, otomatis menjadi <code>8xxx</code>).
+            Isi mulai dari angka <strong>8xxx</strong> (jika mengetik <code>0</code> di awal, otomatis menjadi
+            <code>8xxx</code>).
           </p>
-          <p class="wa-preview" id="wa-preview" hidden></p>
           <p class="error-msg" id="error-whatsapp"></p>
         </div>
 
@@ -121,14 +98,8 @@
             <option value="Mahasiswa / Pelajar">Mahasiswa / Pelajar</option>
             <option value="Lainnya">Lainnya</option>
           </select>
-          <input
-            type="text"
-            id="pekerjaanLainnya"
-            name="pekerjaanLainnya"
-            class="mt-8"
-            placeholder="Tuliskan pekerjaan Anda"
-            hidden
-          />
+          <input type="text" id="pekerjaanLainnya" name="pekerjaanLainnya" class="mt-8"
+            placeholder="Tuliskan pekerjaan Anda" hidden />
           <p class="error-msg" id="error-pekerjaan"></p>
         </div>
 
@@ -137,12 +108,8 @@
           <label for="instansi">
             Asal Instansi <span class="optional">(Opsional)</span>
           </label>
-          <input
-            type="text"
-            id="instansi"
-            name="instansi"
-            placeholder="Contoh: SD Jabal Rahmah Mulia / Perusahaan / Komunitas"
-          />
+          <input type="text" id="instansi" name="instansi"
+            placeholder="Contoh: SD Jabal Rahmah Mulia / Perusahaan / Komunitas" />
         </div>
 
         <!-- Sumber Informasi Event -->
@@ -176,14 +143,8 @@
               <span>Lainnya</span>
             </label>
           </div>
-          <input
-            type="text"
-            id="sumberLainnya"
-            name="sumberLainnya"
-            class="mt-8"
-            placeholder="Sebutkan sumber informasi lainnya"
-            hidden
-          />
+          <input type="text" id="sumberLainnya" name="sumberLainnya" class="mt-8"
+            placeholder="Sebutkan sumber informasi lainnya" hidden />
           <p class="error-msg" id="error-sumberInfo"></p>
         </div>
 
@@ -200,16 +161,12 @@
         <div class="success-icon" aria-hidden="true">✓</div>
         <h2>Pendaftaran Berhasil!</h2>
         <p id="success-desc">
-          Terima kasih telah mendaftar. Silakan bergabung ke grup WhatsApp resmi peserta melalui tombol di bawah ini untuk mendapatkan informasi terbaru terkait acara.
+          Terima kasih telah mendaftar. Silakan bergabung ke grup WhatsApp resmi peserta melalui tombol di bawah ini
+          untuk mendapatkan informasi terbaru terkait acara.
         </p>
 
-        <a
-          id="wa-group-btn"
-          href="https://chat.whatsapp.com/HfHCgk1GlMJATS12UwZ9Sz?s=cl&p=a&iam=2"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-whatsapp"
-        >
+        <a id="wa-group-btn" href="https://chat.whatsapp.com/HfHCgk1GlMJATS12UwZ9Sz?s=cl&p=a&iam=2" target="_blank"
+          rel="noopener noreferrer" class="btn-whatsapp">
           Gabung Grup WhatsApp Sekarang
         </a>
 
@@ -226,4 +183,5 @@
 
   <script src="app.js"></script>
 </body>
+
 </html>

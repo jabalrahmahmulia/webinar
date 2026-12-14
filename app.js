@@ -83,7 +83,6 @@ const waGroupBtn = document.getElementById('wa-group-btn');
 
 const countryCodeEl = document.getElementById('countryCode');
 const whatsappEl = document.getElementById('whatsapp');
-const waPreviewEl = document.getElementById('wa-preview');
 const pekerjaanEl = document.getElementById('pekerjaan');
 const pekerjaanLainnyaEl = document.getElementById('pekerjaanLainnya');
 const sumberLainnyaEl = document.getElementById('sumberLainnya');
@@ -110,13 +109,6 @@ function sanitizeWhatsAppInput() {
   }
 
   whatsappEl.value = digits;
-
-  if (digits.length > 0) {
-    waPreviewEl.textContent = `Format internasional tersimpan: ${code}${digits}`;
-    waPreviewEl.hidden = false;
-  } else {
-    waPreviewEl.hidden = true;
-  }
 }
 
 whatsappEl.addEventListener('input', sanitizeWhatsAppInput);
@@ -275,7 +267,6 @@ resetBtn.addEventListener('click', () => {
   form.reset();
   pekerjaanLainnyaEl.hidden = true;
   sumberLainnyaEl.hidden = true;
-  waPreviewEl.hidden = true;
   clearErrors();
   successPanel.hidden = true;
   form.hidden = false;
