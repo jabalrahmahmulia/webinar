@@ -1,0 +1,44 @@
+name: Deploy Google Apps Script
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'apps-script/**'
+      - '.github/workflows/deploy-apps-script.yml'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps-script
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install clasp
+        run: npm install -g @google/clasp
+
+      - name: Configure clasp credentials
+        env:
+          CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
+        run: |
+          if [ -z "$CLASPRC_JSON" ]; then
+            echo "Error: Secret CLASPRC_JSON belum diatur di GitHub Repository Secrets."
+            exit 1
+          fi
+          printf '%s' "$CLASPRC_JSON" > ~/.clasprc.json
+
+      - name: Push & Deploy Apps Script
+        run: |
+          clasp push --force
+          clasp deploy -i AKfycbzP9zn1bpHWaoi9UEwXpmMF7X6vIcIMO87sjEJOrHDWpoDY23SrXQX2WaRBseXYAhn9 --description "Auto-deploy from GitHub (${GITHUB_SHA::7})"

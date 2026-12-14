@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pendaftaran Event SD Parenting — Jabal Rahmah Mulia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-wrapper">
+    <section class="card" aria-labelledby="form-title">
+      <header class="card-header">
+        <span class="badge">Event SD Parenting</span>
+        <h1 id="form-title">Formulir Pendaftaran Peserta</h1>
+        <p class="subtitle">
+          Silakan lengkapi data diri Anda di bawah ini untuk mengikuti kegiatan Parenting SD Jabal Rahmah Mulia.
+        </p>
+      </header>
+
+      <form id="registration-form" novalidate>
+        <!-- Nama Lengkap -->
+        <div class="form-group">
+          <label for="namaLengkap">
+            Nama Lengkap <span class="required">*</span>
+          </label>
+          <input
+            type="text"
+            id="namaLengkap"
+            name="namaLengkap"
+            placeholder="Contoh: Siti Aminah"
+            autocomplete="name"
+            required
+          />
+          <p class="error-msg" id="error-namaLengkap"></p>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email">
+            Email <span class="required">*</span>
+          </label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="contoh@email.com"
+            autocomplete="email"
+            required
+          />
+          <p class="error-msg" id="error-email"></p>
+        </div>
+
+        <!-- No WhatsApp -->
+        <div class="form-group">
+          <label for="whatsapp">
+            No. WhatsApp <span class="required">*</span>
+          </label>
+          <div class="phone-input-group">
+            <select id="countryCode" name="countryCode" aria-label="Kode Negara">
+              <option value="62" selected>+62 (ID)</option>
+              <option value="60">+60 (MY)</option>
+              <option value="65">+65 (SG)</option>
+              <option value="673">+673 (BN)</option>
+              <option value="966">+966 (SA)</option>
+              <option value="61">+61 (AU)</option>
+              <option value="1">+1 (US)</option>
+              <option value="44">+44 (UK)</option>
+            </select>
+            <input
+              type="tel"
+              id="whatsapp"
+              name="whatsapp"
+              inputmode="numeric"
+              placeholder="81234567890"
+              autocomplete="tel-national"
+              required
+            />
+          </div>
+          <p class="hint" id="wa-hint">
+            Isi mulai dari angka <strong>8xxx</strong> (jika mengetik <code>0</code> di awal, otomatis menjadi <code>8xxx</code>).
+          </p>
+          <p class="wa-preview" id="wa-preview" hidden></p>
+          <p class="error-msg" id="error-whatsapp"></p>
+        </div>
+
+        <!-- Pekerjaan -->
+        <div class="form-group">
+          <label for="pekerjaan">
+            Pekerjaan <span class="required">*</span>
+          </label>
+          <select id="pekerjaan" name="pekerjaan" required>
+            <option value="" disabled selected>-- Pilih Pekerjaan --</option>
+            <option value="Orang Tua / Ibu Rumah Tangga">Orang Tua / Ibu Rumah Tangga</option>
+            <option value="Guru / Tenaga Pendidik">Guru / Tenaga Pendidik</option>
+            <option value="Pegawai Negeri Sipil (PNS / ASN)">Pegawai Negeri Sipil (PNS / ASN)</option>
+            <option value="Karyawan Swasta">Karyawan Swasta</option>
+            <option value="Wiraswasta / Pengusaha">Wiraswasta / Pengusaha</option>
+            <option value="Tenaga Kesehatan">Tenaga Kesehatan</option>
+            <option value="Mahasiswa / Pelajar">Mahasiswa / Pelajar</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+          <input
+            type="text"
+            id="pekerjaanLainnya"
+            name="pekerjaanLainnya"
+            class="mt-8"
+            placeholder="Tuliskan pekerjaan Anda"
+            hidden
+          />
+          <p class="error-msg" id="error-pekerjaan"></p>
+        </div>
+
+        <!-- Asal Instansi -->
+        <div class="form-group">
+          <label for="instansi">
+            Asal Instansi <span class="optional">(Opsional)</span>
+          </label>
+          <input
+            type="text"
+            id="instansi"
+            name="instansi"
+            placeholder="Contoh: SD Jabal Rahmah Mulia / Perusahaan / Komunitas"
+          />
+        </div>
+
+        <!-- Sumber Informasi Event -->
+        <div class="form-group">
+          <label for="sumberInfo">
+            Sumber Informasi Event <span class="required">*</span>
+          </label>
+          <div class="radio-grid" role="radiogroup" aria-labelledby="sumber-label">
+            <label class="radio-card">
+              <input type="radio" name="sumberInfo" value="Instagram" required />
+              <span>Instagram</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="sumberInfo" value="WhatsApp" />
+              <span>WhatsApp</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="sumberInfo" value="Teman" />
+              <span>Teman</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="sumberInfo" value="Saudara" />
+              <span>Saudara</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="sumberInfo" value="Guru JRM" />
+              <span>Guru JRM</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="sumberInfo" value="Lainnya" />
+              <span>Lainnya</span>
+            </label>
+          </div>
+          <input
+            type="text"
+            id="sumberLainnya"
+            name="sumberLainnya"
+            class="mt-8"
+            placeholder="Sebutkan sumber informasi lainnya"
+            hidden
+          />
+          <p class="error-msg" id="error-sumberInfo"></p>
+        </div>
+
+        <div class="alert-error" id="form-error" role="alert" hidden></div>
+
+        <button type="submit" class="btn-submit" id="submit-btn">
+          <span class="btn-text">Daftar Sekarang</span>
+          <span class="spinner" hidden></span>
+        </button>
+      </form>
+
+      <!-- Tampilan Sukses -->
+      <div id="success-panel" class="success-panel" hidden>
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h2>Pendaftaran Berhasil!</h2>
+        <p id="success-desc">
+          Terima kasih telah mendaftar. Silakan bergabung ke grup WhatsApp resmi peserta melalui tombol di bawah ini untuk mendapatkan informasi terbaru terkait acara.
+        </p>
+
+        <a
+          id="wa-group-btn"
+          href="https://chat.whatsapp.com/HfHCgk1GlMJATS12UwZ9Sz?s=cl&p=a&iam=2"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-whatsapp"
+        >
+          Gabung Grup WhatsApp Sekarang
+        </a>
+
+        <button type="button" id="reset-btn" class="btn-secondary">
+          Daftarkan Peserta Lain
+        </button>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <p>&copy; 2026 Jabal Rahmah Mulia — Event SD Parenting</p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
