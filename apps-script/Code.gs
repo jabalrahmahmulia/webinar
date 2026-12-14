@@ -5,7 +5,15 @@
 
 const SPREADSHEET_ID = '1tQqQUJy9ZOqBP0Es0Wtmn39F8ewFIk4EiZvISlzgmac';
 const SHEET_NAME = 'Pendaftaran';
+const CONFIG_SHEET_NAME = 'Pengaturan';
 const WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/HfHCgk1GlMJATS12UwZ9Sz?s=cl&p=a&iam=2';
+
+const DEFAULT_CONFIG = {
+  eventName: 'Event SD Parenting — Jabal Rahmah Mulia',
+  eventDate: 'Sabtu, 20 Desember 2026',
+  logoUrl: '',
+  subtitle: 'Silakan lengkapi data diri Anda di bawah ini untuk mengikuti kegiatan Parenting SD Jabal Rahmah Mulia.'
+};
 
 const HEADERS = [
   'Timestamp',
@@ -18,13 +26,24 @@ const HEADERS = [
 ];
 
 /**
- * Endpoint GET untuk cek status API.
+ * Endpoint GET untuk mengambil konfigurasi event dari sheet Pengaturan & cek status API.
  */
 function doGet() {
-  return jsonResponse_({
-    status: 'ok',
-    message: 'API Form Pendaftaran Event SD Parenting aktif.'
-  });
+  try {
+    const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+    const config = getEventConfig_(ss);
+    return jsonResponse_({
+      status: 'ok',
+      message: 'API Form Pendaftaran Event SD Parenting aktif.',
+      config: config
+    });
+  } catch (err) {
+    return jsonResponse_({
+      status: 'ok',
+      message: 'API aktif (menggunakan konfigurasi default).',
+      config: DEFAULT_CONFIG
+    });
+  }
 }
 
 /**
@@ -184,12 +203,72 @@ function getOrCreateSheet_(ss) {
     const headerRange = sheet.getRange(1, 1, 1, HEADERS.length);
     headerRange.setValues([HEADERS]);
     headerRange.setFontWeight('bold');
-    headerRange.setBackground('#0f766e');
+    headerRange.setBackground('#ea580c');
     headerRange.setFontColor('#ffffff');
     sheet.setFrozenRows(1);
   }
 
   return sheet;
+}
+
+/**
+ * Ambil konfigurasi event (Nama Event, Tanggal Event, URL Logo, Subjudul) dari sheet Pengaturan.
+ * Jika sheet Pengaturan belum ada, otomatis dibuat dengan nilai default.
+ */
+function getEventConfig_(ss) {
+  let configSheet = ss.getSheetByName(CONFIG_SHEET_NAME);
+  if (!configSheet) {
+    configSheet = ss.insertSheet(CONFIG_SHEET_NAME);
+    const rows = [
+      ['Pengaturan', 'Nilai'],
+      ['Nama Event', DEFAULT_CONFIG.eventName],
+      ['Tanggal Event', DEFAULT_CONFIG.eventDate],
+      ['URL Logo', DEFAULT_CONFIG.logoUrl],
+      ['Subjudul', DEFAULT_CONFIG.subtitle]
+    ];
+    configSheet.getRange(1, 1, rows.length, 2).setValues(rows);
+    const header = configSheet.getRange(1, 1, 1, 2);
+    header.setFontWeight('bold');
+    header.setBackground('#ea580c');
+    header.setFontColor('#ffffff');
+    configSheet.setColumnWidth(1, 180);
+    configSheet.setColumnWidth(2, 420);
+    return DEFAULT_CONFIG;
+  }
+
+  const lastRow = configSheet.getLastRow();
+  if (lastRow < 2) {
+    return DEFAULT_CONFIG;
+  }
+
+  const values = configSheet.getRange(2, 1, lastRow - 1, 2).getDisplayValues();
+  const map = {};
+  values.forEach(function (row) {
+    const key = String(row[0] || '').trim().toLowerCase();
+    const val = String(row[1] || '').trim();
+    if (key) {
+      map[key] = val;
+    }
+  });
+
+  return {
+    eventName: map['nama event'] || DEFAULT_CONFIG.eventName,
+    eventDate: map['tanggal event'] || DEFAULT_CONFIG.eventDate,
+    logoUrl: normalizeLogoUrl_(map['url logo'] || ''),
+    subtitle: map['subjudul'] || DEFAULT_CONFIG.subtitle
+  };
+}
+
+/**
+ * Konversi link Google Drive menjadi URL gambar langsung agar bisa tampil di tag <img>.
+ */
+function normalizeLogoUrl_(url) {
+  if (!url) return '';
+  const driveMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  if (url.indexOf('drive.google.com') !== -1 && driveMatch && driveMatch[1]) {
+    return 'https://lh3.googleusercontent.com/d/' + driveMatch[1];
+  }
+  return url;
 }
 
 /**

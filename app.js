@@ -2,6 +2,75 @@ const APPS_SCRIPT_URL =
   'https://script.google.com/macros/s/AKfycbzP9zn1bpHWaoi9UEwXpmMF7X6vIcIMO87sjEJOrHDWpoDY23SrXQX2WaRBseXYAhn9/exec';
 const WHATSAPP_GROUP_URL =
   'https://chat.whatsapp.com/HfHCgk1GlMJATS12UwZ9Sz?s=cl&p=a&iam=2';
+const CONFIG_CACHE_KEY = 'event_sd_config_v1';
+
+const eventLogoWrap = document.getElementById('event-logo-wrap');
+const eventLogoEl = document.getElementById('event-logo');
+const eventNameEl = document.getElementById('event-name');
+const eventDateWrap = document.getElementById('event-date-wrap');
+const eventDateEl = document.getElementById('event-date');
+const eventSubtitleEl = document.getElementById('event-subtitle');
+
+function applyEventConfig(config) {
+  if (!config) return;
+
+  if (config.eventName) {
+    eventNameEl.textContent = config.eventName;
+    document.title = `Pendaftaran — ${config.eventName}`;
+  }
+
+  if (config.eventDate) {
+    eventDateEl.textContent = config.eventDate;
+    eventDateWrap.hidden = false;
+  } else {
+    eventDateWrap.hidden = true;
+  }
+
+  if (config.subtitle) {
+    eventSubtitleEl.textContent = config.subtitle;
+  }
+
+  if (config.logoUrl) {
+    eventLogoEl.src = config.logoUrl;
+    eventLogoEl.alt = config.eventName ? `Logo ${config.eventName}` : 'Logo Event';
+    eventLogoWrap.hidden = false;
+  } else {
+    eventLogoWrap.hidden = true;
+  }
+}
+
+eventLogoEl.addEventListener('error', () => {
+  eventLogoWrap.hidden = true;
+});
+
+async function loadEventConfig() {
+  try {
+    const cached = localStorage.getItem(CONFIG_CACHE_KEY);
+    if (cached) {
+      applyEventConfig(JSON.parse(cached));
+    }
+  } catch (_) {
+    // Abaikan error cache
+  }
+
+  try {
+    const res = await fetch(APPS_SCRIPT_URL, { method: 'GET' });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data && data.config) {
+      applyEventConfig(data.config);
+      try {
+        localStorage.setItem(CONFIG_CACHE_KEY, JSON.stringify(data.config));
+      } catch (_) {
+        // Abaikan error storage
+      }
+    }
+  } catch (_) {
+    // Tetap gunakan tampilan default/cache jika offline atau belum diotorisasi
+  }
+}
+
+document.addEventListener('DOMContentLoaded', loadEventConfig);
 
 const form = document.getElementById('registration-form');
 const successPanel = document.getElementById('success-panel');
